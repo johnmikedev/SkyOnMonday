@@ -39,7 +39,7 @@ const you = { lat: 0, lon: 0, zoom: 1, turn: 0, tip: 0, vx: 0, vy: 0 };
 let air = null, airKey = 'LHR', airPose = { turn: 0.3, tip: 0 }, pin = null, overGain = 1, labels = [];
 
 function layout() {
-  const W = innerWidth, H = $('#rule').offsetHeight || innerHeight, full = $('#sky').clientHeight || innerHeight, wide = W >= 900 && W > H * 1.05;
+  const W = innerWidth, H = $('#rule').offsetHeight || innerHeight, full = $('#sky').clientHeight || innerHeight, wide = (W >= 900 && W > H * 1.05) || (W >= 640 && W > H * 1.4);
   const dpr = Math.min(devicePixelRatio || 1, 2) * (devicePixelRatio < 1.5 && !touch ? 1.4 : 1), R = wide ? Math.min(H * 0.445, W * 0.3) : Math.min(W * 0.468, H * (H < 700 ? 0.235 : 0.268)), ring = wide ? 30 : 20;
   lay = { W, H, full, wide, dpr: dpr * fast, R, ring, cx: wide ? W * 0.68 : W / 2, cy: wide ? H * 0.5 : Math.max(R + (H < 700 ? 44 : 58), H * (H < 700 ? 0.3 : 0.335)) };
   sky.resize(Math.round(W * lay.dpr), Math.round(full * lay.dpr)); const q = Math.min(devicePixelRatio || 1, 2.5); dial.width = Math.round(W * q); dial.height = Math.round(full * q); lay.q = q;
