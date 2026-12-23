@@ -37,6 +37,8 @@ Together the flights covered about 156 million km, a bit more than the distance 
 
 Between 2 and 7 in the morning in London, 386 planes crossed the Atlantic towards Europe and 22 went the other way. From noon to 5 it was 340 towards America and 38 back. Of the 386 night crossings, 261 were made by a plane that flew home the same day.
 
+![The Atlantic just after 5 in the morning, London time. Yellow is flying towards Europe, blue towards America](Outputs/Atlantic.jpg)
+
 Planes also report the wind. The strongest patch was off Japan, at about 320 km/h. Hong Kong to Los Angeles took 11 hours 8 minutes and the way back took 15 hours 50.
 
 ![Helsinki to Tokyo and back, round both sides of Russia](Outputs/LongWay.jpg)
