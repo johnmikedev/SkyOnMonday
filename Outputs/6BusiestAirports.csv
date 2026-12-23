@@ -1,0 +1,41 @@
+iata,name,country,took_off,landed
+ORD,Chicago O'Hare International Airport,US,1298,1302
+ATL,Hartsfield Jackson Atlanta International Airport,US,1085,1113
+DFW,Dallas Fort Worth International Airport,US,1033,1039
+DEN,Denver International Airport,US,983,1004
+LAX,Los Angeles International Airport,US,801,811
+MIA,Miami International Airport,US,709,711
+CLT,Charlotte Douglas International Airport,US,697,710
+PHX,Phoenix Sky Harbor International Airport,US,667,670
+HKG,Hong Kong International Airport,HK,583,719
+HND,Tokyo Haneda International Airport,JP,654,643
+MAD,Adolfo Suárez Madrid–Barajas Airport,ES,643,652
+IAH,George Bush Intercontinental Airport,US,638,644
+CDG,Charles de Gaulle International Airport,FR,621,649
+ICN,Incheon International Airport,KR,618,631
+LHR,London Heathrow Airport,GB,623,620
+AMS,Amsterdam Airport Schiphol,NL,618,623
+MCO,Orlando International Airport,US,606,620
+IST,İstanbul Airport,TR,646,580
+JFK,John F. Kennedy International Airport,US,577,591
+SFO,San Francisco International Airport,US,577,584
+KUL,Kuala Lumpur International Airport,MY,555,581
+BKK,Suvarnabhumi Airport,TH,555,561
+SIN,Singapore Changi Airport,SG,539,553
+LAS,Harry Reid International Airport,US,540,541
+EWR,Newark Liberty International Airport,US,516,542
+FRA,Frankfurt Main Airport,DE,520,518
+BCN,Josep Tarradellas Barcelona-El Prat Airport,ES,511,513
+CGK,Soekarno-Hatta International Airport,ID,512,452
+YYZ,Toronto Pearson International Airport,CA,475,481
+BOS,Boston Logan International Airport,US,463,472
+FCO,Rome–Fiumicino Leonardo da Vinci International Airport,IT,454,460
+MSP,Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,US,452,449
+LGA,LaGuardia Airport,US,444,454
+DXB,Dubai International Airport,AE,436,457
+MEX,Mexico City Benito Juárez International Airport,MX,437,436
+FLL,Fort Lauderdale Hollywood International Airport,US,424,428
+DCA,Ronald Reagan Washington National Airport,US,416,425
+SYD,Sydney Kingsford Smith International Airport,AU,413,416
+DTW,Detroit Metropolitan Wayne County Airport,US,406,405
+BOM,Chhatrapati Shivaji Maharaj International Airport,IN,407,402

@@ -1,0 +1,19 @@
+"""Works every number on the page out again and looks for it in the text. Stops with a list of what doesn't match."""
+import csv, html, json, re, duckdb, pandas as pd
+from Pack import hv
+T = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", open("docs/index.html").read()))); S = json.load(open("Work/story.json")); q = lambda s: duckdb.sql(s).fetchall()[0]; n = lambda x: f"{round(x):,}"; bad = []
+def want(text, why):
+    ok = text in T; print("ok " if ok else "NO ", text, "|", why); bad.append(text) if not ok else None
+want(n(S["flights"]) + " airline flights", "flights in the air on the 21st"); want(f"about {round(S['km'])} million km in one day", f"{S['km']} million"); want(f"Somebody heard {round(S['kmHeard'])} million of those km", f"{S['kmHeard']} million")
+tide = q("""SELECT sum(towards_europe) FILTER (hour_utc BETWEEN 2 AND 6), sum(towards_america) FILTER (hour_utc BETWEEN 2 AND 6), sum(towards_america) FILTER (hour_utc BETWEEN 12 AND 16), sum(towards_europe) FILTER (hour_utc BETWEEN 12 AND 16) FROM 'Outputs/2AtlanticTide.csv'""")
+want(f"{n(tide[0])} planes crossed towards Europe and {n(tide[1])} went the other way", "02:00 to 07:00"); want(f"it was {n(tide[2])} towards America and {n(tide[3])} back", "12:00 to 17:00")
+h = q("SELECT * FROM 'Outputs/3SamePlanesHome.csv'"); want(f"Of the {h[0]} that came over in the night, {h[1]} flew home again", "same planes")
+want(f"{S['windReports'] / 1e6:.1f} million of those reports", n(S["windReports"])); w = q("""WITH o AS (SELECT ac, floor(lat/2) y, floor(lon/2) x, median(ws::INT) ws FROM 'Work/dayO*.parquet' WHERE ws BETWEEN 0 AND 260 AND alt BETWEEN 1200 AND 1680 GROUP BY 1,2,3 HAVING count(*)>=2) SELECT max(m)*1.852 FROM (SELECT median(ws) m FROM o GROUP BY y, x HAVING count(*)>=20)""")[0]; want(f"around {round(w / 10) * 10} km/h", f"strongest square {w:.0f}")
+r = q("SELECT minutes_there, minutes_back FROM 'Outputs/4ThereAndBack.csv' WHERE origin='HKG' AND destination='LAX'"); want(f"took {int(r[0] // 60)} hours {int(r[0] % 60)} minutes", "Hong Kong to Los Angeles"); want(f"took {int(r[1] // 60)} hours {int(r[1] % 60)}.", "and back")
+f = q("SELECT flight, kmh_from_positions FROM 'Outputs/FastestFlights.csv' LIMIT 1"); want(f"at {n(f[1])} km/h over the ground", f[0]); want("Lufthansa " + f[0][3:], f[0])
+L = json.load(open("docs/Data/Long.json")); km = lambda p: sum(float(hv(a[1], a[2], b[1], b[2])) for a, b in zip(p[:-1], p[1:])); one = lambda c, i=0: km([x for x in L if x["call"] == c][i]["p"]); want(f"They flew {n(round(one('JAL48'), -2))} and {n(round(one('JAL47'), -2))}", f"{one('JAL48'):.0f} and {one('JAL47'):.0f}"); want(f"it's {n(round(float(hv(60.317, 24.963, 35.553, 139.781)), -2))} km", "straight line")
+g = pd.read_parquet("Work/gps4.parquet"); a = g[(g.lat.between(42.2, 42.5)) & (g.lon.between(31.7, 31.9))].iloc[0]; b = g[(g.lat.between(55.9, 56.1)) & (g.lon.between(37.0, 37.3))].iloc[0]; want(f"{int(a.lost)} planes out of {int(a.planes)}", "Black Sea"); want(f"{int(b.lost)} out of {int(b.planes)}", "by Moscow")
+c = json.load(open("Work/circles.json")); want(f"about {round(c['LHR'][1], -2)} of the {c['LHR'][0]} that landed", str(c["LHR"])); print("next highest:", sorted((v[2], k) for k, v in c.items())[-2]); want("got past 5%", "every other airport")
+k = {r["continent"]: r for r in csv.DictReader(open("Outputs/7WhoIsHeard.csv"))}; want(f"Out of {n(int(k['']['airports']))} airports with scheduled flights", "timetable"); want(f"landing at {n(int(k['']['heard']))}.", "heard"); want(f"In Africa it was {k['AF']['heard']} out of {k['AF']['airports']}", "Africa")
+want(f"{S['points'] / 1e6:.0f} million position reports from {n(S['heardAircraft'])} aircraft", "raw file")
+raise SystemExit(f"{len(bad)} numbers on the page don't match the data: {bad}" if bad else print("every number matches"))

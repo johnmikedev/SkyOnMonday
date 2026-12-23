@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The sky on Monday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="95,653 airline flights on one day, 21 December 2026, replayed on a globe you can turn.">
+<meta name="theme-color" content="#1280d8">
+<meta property="og:title" content="The sky on Monday">
+<meta property="og:description" content="95,653 airline flights in one day, on a globe you can turn.">
+<meta property="og:image" content="https://johnmikedev.github.io/SkyOnMonday/Cover.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="Icon.svg" type="image/svg+xml">
+<link rel="preload" href="Fonts/B612Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="Style.css">
+<noscript><style>.say { opacity: 1 !important; }</style></noscript>
+</head>
+<body data-scene="open">
+<div id="rule" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="dial" aria-hidden="true"></canvas>
+<i id="hand" aria-hidden="true"></i>
+<p id="clock" aria-hidden="true"><b></b><span></span></p>
+<p id="count" aria-hidden="true"><b></b><span></span></p>
+
+<main>
+  <section data-scene="open" class="on">
+    <div class="say">
+      <h1>The sky on Monday</h1>
+      <div class="tell">
+      <p>Volunteers keep small aerials on their roofs that pick up what planes broadcast about themselves. On 21&nbsp;December&nbsp;2026 they followed 95,653 airline flights. This is that whole day, midnight to midnight in London, and every dot is one of them.</p>
+      <p id="wait" role="status">Getting the first 16,000 flights</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="sun">
+    <div class="say">
+      <h2>Together they flew further than the Sun is away</h2>
+      <div class="tell">
+      <p>Add up every flight and you get about 156 million km in one day. The Sun was about 147 million km from us. There are no coastlines drawn here, the planes show you where the land is.</p>
+      <p>Somebody heard 95 million of those km. The rest was over oceans and places with no aerial, so I joined the two ends with the shortest line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="tide">
+    <div class="say">
+      <h2>The Atlantic has a tide</h2>
+      <div class="tell">
+      <p>Between 2 and 7 in the morning in London, 386 planes crossed <span class="e">towards Europe</span> and 22 went the other way. After lunch it had turned. From noon to 5 it was 340 <span class="w">towards America</span> and 38 back.</p>
+      <p>A lot of it is the same planes. Of the 386 that came over in the night, 261 flew home again before the day was out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="wind">
+    <div class="say">
+      <h2>Planes feel the wind, so I asked them</h2>
+      <div class="tell">
+      <p>Many of them report the wind they're flying through. 2.8 million of those reports draw the jet stream, which was strongest just off Japan at around 320 km/h.</p>
+      <p>Hong Kong to Los Angeles took 11 hours 8 minutes with it behind you. Going back took 15 hours 50. Lufthansa 717 out of Tokyo was the fastest of the day, at 1,299 km/h over the ground.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="long">
+    <div class="say">
+      <h2>Out under Russia, home over the North Pole</h2>
+      <div class="tell">
+      <p>European airlines lost Russian airspace in 2022, and Japan's keep out of it too. So Japan Airlines flew <span class="e">Helsinki to Tokyo</span> past the Black Sea with the wind behind it, and came <span class="w">home</span> over Alaska and the Pole. In a straight line it's 7,800 km. They flew 11,700 and 11,100.</p>
+      <p>Chinese airlines <span class="j">still cut across</span>. Juneyao was coming down to Shanghai 8 hours after Helsinki. Finnair still had 870 km to go after 10 and a half.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="gps">
+    <div class="say">
+      <h2>Where planes stopped trusting their GPS</h2>
+      <div class="tell">
+      <p>A plane also says how sure it is of its own position. Every column is a patch of sky where planes that are normally sure suddenly weren't. The taller it is, the more of them it happened to.</p>
+      <p>In one patch of the Black Sea it was 18 planes out of 18, and by Moscow 52 out of 55. That's usually jamming close to a war, but the data can't say who did it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="close">
+    <div class="grab" data-for="close"></div>
+    <div class="say">
+      <h2>Every airport has its own handwriting</h2>
+      <div class="tell">
+      <p>This is a day of planes <span class="e">leaving</span> and <span class="w">coming in</span>, with the height stretched. You can turn it. At Heathrow about 300 of the 620 that landed flew at least one full circle first, waiting for a runway. None of the other airports here got past 5%.</p>
+      <div id="pick" role="group" aria-label="Airport"></div>
+      <p id="airname" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="missing">
+    <div class="say">
+      <h2>The dark parts aren't empty</h2>
+      <div class="tell">
+      <p>An aerial hears planes a few hundred km out, then the curve of the Earth gets in the way. The <span class="r">green lines</span> are routes on today's timetables where nobody heard a plane.</p>
+      <p>Out of 3,804 airports with scheduled flights, planes were heard taking off or landing at 1,045. In Africa it was 16 out of 356. So more than this really flew.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-scene="yours" id="yours">
+    <div class="grab" data-for="yours"></div>
+    <div class="say">
+      <h2>What flew over you?</h2>
+      <div class="tell">
+      <form id="find"><input id="city" type="text" autocomplete="off" enterkeyhint="go" aria-label="City" placeholder="Tap the globe or type a city"><button type="submit">Go</button></form>
+      <p id="where" role="status"></p>
+      <p id="sure"></p>
+      <ol id="list" tabindex="0" aria-label="Flights that passed over"></ol>
+      <div id="tools">
+        <button id="play" type="button">Pause</button>
+        <label>Time <input id="slide" type="range" min="0" max="1439" value="0"></label>
+        <button id="closer" type="button" aria-label="Zoom in">+</button>
+        <button id="wider" type="button" aria-label="Zoom out">&minus;</button>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <h2>How I made this</h2>
+    <p>The tracks come from adsb.lol, which publishes everything its volunteers hear, every day, for anyone to use. Monday's file has 94 million position reports from 56,229 aircraft. I also read Sunday's, so flights that took off before midnight are whole.</p>
+    <p>I cut each aircraft's record into flights, threw out positions no plane could have reached, and matched the ends to airports. When a flight went quiet I used its flight number to work out where it was going, with an open list kept by Virtual Radar Server users. The counting is SQL in DuckDB and the globe is drawn with WebGL.</p>
+    <h2>What to be careful about</h2>
+    <p>It only knows what somebody heard. North America, Europe and Japan are covered well. Most of Africa, China, Russia and every ocean are not, so totals are too low and any path across a gap is a guess. Distances are at least what's shown.</p>
+    <p>An airline flight here means a passenger or cargo airliner flying under an airline's flight number. Private planes are left out, and so are military ones and any owner who has asked trackers not to show them.</p>
+    <p>The GPS columns use the cut-off gpsjam.org uses, where a plane counts once its own accuracy report drops below 8. That can also happen without jamming. Wind is the middle value of what planes reported between 30,000 and 42,000 ft across the whole day.</p>
+    <h2>Where the data comes from</h2>
+    <p>Tracks: <a href="https://github.com/adsblol/globe_history_2026">adsb.lol</a>, 20 and 21 December 2026, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Flight numbers and airline names: <a href="https://github.com/vradarserver/standing-data">Virtual Radar Server standing data</a>. Airports: <a href="https://github.com/davidmegginson/ourairports-data">OurAirports</a>. Timetabled routes: <a href="https://github.com/Jonty/airline-route-data">airline-route-data</a> by Jonty Wareing. Land: Natural Earth. The dates of the airspace closure: <a href="https://www.finnair.com/gb-en/bluewings/world-of-finnair/avoiding-russian-airspace--from-a-shortcut-to-a-detour-2553672">Finnair</a>. The type is B612, which was drawn for the screens in Airbus cockpits.</p>
+    <p>Analysis and page by Michael Macharia.</p>
+  </div>
+</footer>
+<script type="module" src="App.js"></script>
+</body>
+</html>
