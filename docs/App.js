@@ -92,6 +92,7 @@ function drawDial(cam, mid, rad, g, mx, my, rim) {
   const still = tween >= 1 && !g.swing && !(toName === 'close') && !you.vx && !you.vy, key = still ? [toName, Math.floor(now * 144), mid, rad, q, W, you.lat, you.lon, you.zoom].join() : ''; if (key && key === lay.key) return; lay.key = key;
   c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, full);
   const r1 = rad - 2, r0 = rad - ring + 1;
+  if (r0 < 2) return;                     // no room for the clock yet, which happens while another page is still sizing its frame
   c.lineCap = 'butt';
   const hours = Math.max(g.bars, g.tide);
   if (g.ring > 0.02 && hours > 0.02) {
